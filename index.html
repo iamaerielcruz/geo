@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World Made Just For You</title>
+
+<!-- Google Fonts: Cormorant Garamond (display/romantic serif) + Quicksand (soft rounded body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- LOADING SCREEN                -->
+<!-- ============================= -->
+<div id="loading-screen">
+  <div class="loader-wave-wrap">
+    <svg class="loader-wave" viewBox="0 0 200 60" preserveAspectRatio="none">
+      <path d="M0 30 Q 25 10, 50 30 T 100 30 T 150 30 T 200 30" fill="none" stroke="#8fe3f0" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <p class="loader-text">wading in&hellip;</p>
+</div>
+
+<!-- ============================= -->
+<!-- SCROLL PROGRESS WAVE (signature element) -->
+<!-- ============================= -->
+<svg id="progress-wave" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path id="progress-wave-path" d="M50 0 Q 20 40 50 80 T 50 160 T 50 240 T 50 320 T 50 400 T 50 480 T 50 560 T 50 640 T 50 720 T 50 800 T 50 880 T 50 960 T 50 1040"
+        fill="none" stroke="url(#waveGradient)" stroke-width="2.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="waveGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fe3f0"/>
+      <stop offset="100%" stop-color="#3d9dd8"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Cursor glow -->
+<div id="cursor-glow"></div>
+
+<!-- Section navigation dots -->
+<nav id="section-nav" aria-label="Section navigation">
+  <button data-target="landing" class="nav-dot active" aria-label="Beginning"></button>
+  <button data-target="ocean" class="nav-dot" aria-label="Ocean"></button>
+  <button data-target="timeline" class="nav-dot" aria-label="Journey"></button>
+  <button data-target="driving" class="nav-dot" aria-label="Night drive"></button>
+  <button data-target="aviation" class="nav-dot" aria-label="Sky"></button>
+  <button data-target="travel" class="nav-dot" aria-label="Travel"></button>
+  <button data-target="spaghetti" class="nav-dot" aria-label="Comfort food"></button>
+  <button data-target="song" class="nav-dot" aria-label="Song"></button>
+  <button data-target="letter" class="nav-dot" aria-label="Letter"></button>
+  <button data-target="ending" class="nav-dot" aria-label="Ending"></button>
+</nav>
+
+<!-- Ambient sound toggle -->
+<button id="sound-toggle" aria-label="Toggle ambient ocean sound" title="Ambient sound">
+  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12z"/></svg>
+</button>
+
+<main id="main">
+
+  <!-- ============================= -->
+  <!-- LANDING                        -->
+  <!-- ============================= -->
+  <section id="landing" class="section">
+    <div class="sky-stars"></div>
+    <div class="clouds-layer"></div>
+    <div class="landing-content">
+      <p class="eyebrow">a little world made just for</p>
+      <h1 class="landing-title">him.</h1>
+      <p class="landing-sub">Every little thing here reminds me of you.</p>
+      <button id="begin-btn" class="glow-btn">Begin the Journey</button>
+    </div>
+    <div class="scroll-hint">↓ scroll</div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- OCEAN INTERACTIVE               -->
+  <!-- ============================= -->
+  <section id="ocean" class="section">
+    <div class="ocean-scene" id="ocean-click-area">
+      <div class="sky-gradient-ocean"></div>
+      <div class="gulls">
+        <span class="gull">〜</span>
+        <span class="gull">〜</span>
+        <span class="gull">〜</span>
+      </div>
+      <div class="clouds-layer clouds-ocean"></div>
+      <svg class="sailboat" viewBox="0 0 100 100" width="70">
+        <polygon points="50,15 50,55 30,55" fill="#f4faff" opacity="0.9"/>
+        <polygon points="50,20 50,55 68,55" fill="#dff3fb" opacity="0.85"/>
+        <rect x="20" y="55" width="60" height="8" rx="3" fill="#0f3460"/>
+      </svg>
+      <div class="wave-layer wave-back"></div>
+      <div class="wave-layer wave-mid"></div>
+      <div class="wave-layer wave-front"></div>
+      <div class="bubbles" id="bubbles"></div>
+      <div class="fish fish1">&gt;))°&gt;</div>
+      <div class="fish fish2">&gt;))°&gt;</div>
+      <div class="fish fish3">&gt;))°&gt;</div>
+      <div id="ripple-container"></div>
+    </div>
+    <div class="section-caption glass-caption">
+      <h2>the ocean</h2>
+      <p>Tap the water.</p>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- JOURNEY TIMELINE                -->
+  <!-- ============================= -->
+  <section id="timeline" class="section timeline-section">
+    <h2 class="section-title">the journey so far</h2>
+    <div class="timeline-track">
+      <div class="timeline-stop" data-index="1">
+        <div class="stop-icon">🌊</div>
+        <h3>Ocean Lover</h3>
+        <p>Happiest with sand between his toes and the horizon somewhere far off.</p>
+      </div>
+      <div class="timeline-stop" data-index="2">
+        <div class="stop-icon">💙</div>
+        <h3>Loves Blue</h3>
+        <p>Every shade of it — sky, sea, and everything in between.</p>
+      </div>
+      <div class="timeline-stop" data-index="3">
+        <div class="stop-icon">🍝</div>
+        <h3>Comfort Food: Jollibee Spaghetti</h3>
+        <p>The one dish that always feels like home.</p>
+      </div>
+      <div class="timeline-stop" data-index="4">
+        <div class="stop-icon">🚗</div>
+        <h3>Night Drives</h3>
+        <p>Windows down, music low, thoughts finally quiet.</p>
+      </div>
+      <div class="timeline-stop" data-index="5">
+        <div class="stop-icon">✈️</div>
+        <h3>Aviation Enthusiast</h3>
+        <p>Could watch planes take off for hours and never get bored.</p>
+      </div>
+      <div class="timeline-stop" data-index="6">
+        <div class="stop-icon">🌍</div>
+        <h3>Travel Adventures</h3>
+        <p>Always dreaming of the next place to land.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- DRIVING AT NIGHT                -->
+  <!-- ============================= -->
+  <section id="driving" class="section driving-section">
+    <div class="driving-scene">
+      <div class="night-stars" id="driving-stars"></div>
+      <div class="mountains-layer"></div>
+      <div class="street-lights" id="street-lights"></div>
+      <div class="road">
+        <div class="road-line"></div>
+        <div class="car-wrap" id="car-wrap">
+          <svg class="car" viewBox="0 0 120 50" width="120">
+            <rect x="10" y="20" width="100" height="18" rx="8" fill="#123a5e"/>
+            <rect x="30" y="6" width="55" height="18" rx="8" fill="#123a5e"/>
+            <rect x="34" y="9" width="20" height="12" rx="2" fill="#8fe3f0" opacity="0.6"/>
+            <rect x="58" y="9" width="20" height="12" rx="2" fill="#8fe3f0" opacity="0.6"/>
+            <circle cx="30" cy="40" r="8" fill="#050d1a"/>
+            <circle cx="90" cy="40" r="8" fill="#050d1a"/>
+            <circle class="headlight" cx="112" cy="26" r="4" fill="#ffe9b0"/>
+            <circle class="headlight" cx="112" cy="34" r="4" fill="#ffe9b0"/>
+          </svg>
+          <div class="headlight-glow"></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-caption glass-caption">
+      <h2>night drives</h2>
+      <p>Hover the car.</p>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- AVIATION                        -->
+  <!-- ============================= -->
+  <section id="aviation" class="section aviation-section">
+    <div class="sky-scene">
+      <div class="sky-stars sky-stars-aviation"></div>
+      <div class="shooting-star" id="shooting-star"></div>
+      <div class="birds">
+        <span>⌒</span><span>⌒</span>
+      </div>
+      <div class="clouds-layer clouds-aviation"></div>
+      <div class="plane-wrap" id="plane-wrap">
+        <div class="cloud-trail" id="cloud-trail"></div>
+        <svg class="plane" viewBox="0 0 100 40" width="90">
+          <path d="M5 20 L70 16 L95 20 L70 24 Z" fill="#f4faff"/>
+          <path d="M40 10 L55 18 L40 20 Z" fill="#dff3fb"/>
+          <path d="M40 30 L55 22 L40 20 Z" fill="#c9e9f5"/>
+          <path d="M75 14 L90 8 L88 17 Z" fill="#f4faff"/>
+        </svg>
+      </div>
+      <div id="heart-explosion"></div>
+    </div>
+    <div class="section-caption glass-caption">
+      <h2>up in the air</h2>
+      <p>Tap the plane.</p>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- TRAVEL MAP                      -->
+  <!-- ============================= -->
+  <section id="travel" class="section travel-section">
+    <h2 class="section-title">everywhere, together</h2>
+    <div class="map-wrap">
+      <svg id="world-map" viewBox="0 0 800 400">
+        <!-- simplified stylised landmasses -->
+        <g class="landmass" fill="#123a5e" opacity="0.7">
+          <ellipse cx="150" cy="150" rx="90" ry="55"/>
+          <ellipse cx="380" cy="120" rx="70" ry="45"/>
+          <ellipse cx="560" cy="160" rx="110" ry="60"/>
+          <ellipse cx="680" cy="260" rx="55" ry="35"/>
+          <ellipse cx="250" cy="280" rx="80" ry="40"/>
+        </g>
+        <!-- flight paths -->
+        <g class="flight-paths" fill="none" stroke="#8fe3f0" stroke-width="1.5" stroke-dasharray="4 5">
+          <path d="M600,150 Q 620,90 660,140" data-path="1"/>
+          <path d="M660,140 Q 640,180 630,190" data-path="2"/>
+          <path d="M630,190 Q 500,150 470,120" data-path="3"/>
+          <path d="M470,120 Q 400,140 400,155" data-path="4"/>
+          <path d="M400,155 Q 340,180 260,180" data-path="5"/>
+        </g>
+        <!-- destination pins -->
+        <g class="pins">
+          <circle class="pin" cx="660" cy="140" r="7" data-place="japan"/>
+          <circle class="pin" cx="630" cy="190" r="7" data-place="korea"/>
+          <circle class="pin" cx="470" cy="120" r="7" data-place="switzerland"/>
+          <circle class="pin" cx="400" cy="155" r="7" data-place="italy"/>
+          <circle class="pin" cx="260" cy="180" r="7" data-place="philippines"/>
+        </g>
+      </svg>
+      <div id="destination-card" class="destination-card glass"></div>
+    </div>
+    <p class="map-hint">Tap a pin to see the story.</p>
+  </section>
+
+  <!-- ============================= -->
+  <!-- JOLLIBEE SPAGHETTI              -->
+  <!-- ============================= -->
+  <section id="spaghetti" class="section spaghetti-section">
+    <h2 class="section-title">comfort comes in many forms.</h2>
+    <div class="spaghetti-scene">
+      <svg class="spaghetti-plate" viewBox="0 0 200 200" width="220">
+        <ellipse cx="100" cy="140" rx="90" ry="30" fill="#f4faff" opacity="0.9"/>
+        <ellipse cx="100" cy="130" rx="80" ry="24" fill="#ffb199"/>
+        <g class="noodle-swirl" stroke="#ffdca8" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M40 128 Q 100 100 160 128"/>
+          <path d="M45 135 Q 100 112 155 135"/>
+          <path d="M55 142 Q 100 122 145 142"/>
+        </g>
+        <circle cx="70" cy="122" r="6" fill="#c0392b"/>
+        <circle cx="120" cy="118" r="5" fill="#c0392b"/>
+        <circle cx="100" cy="132" r="5.5" fill="#c0392b"/>
+        <g class="fork" transform="translate(150,60)">
+          <rect x="-3" y="0" width="6" height="55" rx="3" fill="#dfe8ef"/>
+          <path d="M-10,0 L-10,-18 M-3,0 L-3,-20 M4,0 L4,-20 M11,0 L11,-18" stroke="#dfe8ef" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="floating-hearts-mini" id="spaghetti-hearts"></div>
+    </div>
+    <div class="personal-note-space glass">
+      <p class="note-placeholder">— add your own note about this one here —</p>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- FAVORITE SONG                   -->
+  <!-- ============================= -->
+  <section id="song" class="section song-section">
+    <h2 class="section-title">his song</h2>
+    <div class="player glass">
+      <div class="vinyl-wrap">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-label">
+            <span>album<br>art</span>
+          </div>
+        </div>
+        <div class="tonearm" id="tonearm"></div>
+      </div>
+      <div class="player-info">
+        <p class="song-title">Obey</p>
+        <p class="song-artist">Abbie Gamboa</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="time-labels">
+            <span id="current-time">0:00</span>
+            <span id="total-time">0:00</span>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button id="play-pause-btn" class="play-btn" aria-label="Play">
+            <svg id="play-icon" viewBox="0 0 24 24" width="22"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            <svg id="pause-icon" viewBox="0 0 24 24" width="22" style="display:none"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <div class="volume-wrap">
+            <svg viewBox="0 0 24 24" width="16"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3z"/></svg>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.6">
+          </div>
+        </div>
+        <!-- Replace src below with your own audio file, e.g. audio/obey.mp3 -->
+        <audio id="song-audio" src="" preload="none"></audio>
+        <p class="audio-note">Add your own audio file — see the comment in script.js / this line.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- PERSONALIZED LETTER              -->
+  <!-- ============================= -->
+  <section id="letter" class="section letter-section">
+    <div class="fireflies" id="fireflies"></div>
+    <div class="petals" id="petals"></div>
+    <h2 class="section-title">For You ❤️</h2>
+    <div class="letter-card glass">
+      <div contenteditable="true" class="letter-editable" id="letter-text" spellcheck="false">
+Write your personalized letter here...
+
+You can click directly into this text and type whatever you'd like —
+it's yours to fill with everything you want him to know.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- ENDING                          -->
+  <!-- ============================= -->
+  <section id="ending" class="section ending-section">
+    <div class="sunset-sky"></div>
+    <div class="ending-stars" id="ending-stars"></div>
+    <svg class="ending-plane" viewBox="0 0 100 40" width="70">
+      <path d="M5 20 L70 16 L95 20 L70 24 Z" fill="#f4faff"/>
+      <path d="M40 10 L55 18 L40 20 Z" fill="#dff3fb"/>
+    </svg>
+    <div class="ending-road">
+      <svg class="ending-car" viewBox="0 0 120 50" width="80">
+        <rect x="10" y="20" width="100" height="18" rx="8" fill="#123a5e"/>
+        <rect x="30" y="6" width="55" height="18" rx="8" fill="#123a5e"/>
+        <circle cx="30" cy="40" r="8" fill="#050d1a"/>
+        <circle cx="90" cy="40" r="8" fill="#050d1a"/>
+      </svg>
+    </div>
+    <div class="ending-content">
+      <p class="ending-message">No matter where life takes you,<br>I hope you always remember<br>how deeply you're loved.</p>
+      <button id="restart-btn" class="glow-btn heart-btn" aria-label="Restart the experience">
+        <span>restart the journey</span> 💙
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
